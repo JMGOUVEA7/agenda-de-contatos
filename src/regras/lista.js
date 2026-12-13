@@ -13,6 +13,7 @@
 //
 // O que cada uma recebe e devolve, com exemplos, está no enunciado do Projeto 2.
 
+import { inicial } from './texto.js';
 
 // A lista só com os nomes, na mesma ordem.
 export function nomesDosContatos(contatos) {
@@ -45,3 +46,27 @@ export function ordenarPorNome(contatos) {
   ordemAlfabertica.sort((a, b) => a.nome.localeCompare(b.nome));
   return ordemAlfabertica
 }
+
+
+// Os contatos separados pela inicial do nome: { A: [...], B: [...] }.
+// Cada letra guarda os contatos na ordem em que vieram.
+export function agruparPorLetra(contatos) {
+  return contatos.reduce((grupos, contato) => {
+    const letra = inicial(contato.nome);
+    if (grupos[letra] === undefined) {
+      grupos[letra] = [];
+    }
+    grupos[letra].push(contato);
+    return grupos;
+  }, {});
+}
+
+
+// função que devolve quem faz aniversário no mês, do dia menor ao maior
+
+export function aniversariantesDoMes(contatos, mes) {
+  let listaMes = contatos.filter((contato) => (contato.aniversario !== null && contato.aniversario.mes === mes));
+  listaMes = listaMes.sort((a, b) => a.aniversario.dia - b.aniversario.dia);
+  return listaMes
+}
+
